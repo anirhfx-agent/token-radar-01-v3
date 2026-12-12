@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — which pre-token protocol is worth farming next?</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Radar</h1>
+      <p class="tag">Which pre-token protocol is worth farming next?</p>
+    </div>
+  </div>
+  <div class="stats" id="stats"></div>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <h2>Launch value, learned from the snapshot itself</h2>
+    <p>Every pre-token protocol is priced against live peers in its own category:
+       implied value = TVL × category multiple × category token odds × scale ×
+       momentum × maturity × chain breadth. No name is special-cased; the same
+       function scores every row, and each detail view recomputes the figure
+       from the row's own numbers.</p>
+  </div>
+  <div class="hero-cards" id="heroCards"></div>
+</section>
+
+<section class="controls">
+  <label class="search">
+    <span>Search</span>
+    <input id="q" type="search" placeholder="Protocol, slug or category…">
+  </label>
+  <label>
+    <span>Category</span>
+    <select id="cat"></select>
+  </label>
+  <label>
+    <span>Verdict</span>
+    <select id="verdict">
+      <option value="">All verdicts</option>
+      <option value="FARM">FARM</option>
+      <option value="WATCH">WATCH</option>
+      <option value="SKIP">SKIP</option>
+    </select>
+  </label>
+  <label class="check">
+    <input id="watchOnly" type="checkbox">
+    <span>Watchlist only</span>
+  </label>
+  <p class="count" id="count"></p>
+</section>
+
+<main class="layout">
+  <section class="board" aria-label="Ranked board">
+    <table>
+      <thead>
+        <tr>
+          <th class="r">#</th><th>Protocol</th><th>Category</th>
+          <th class="num">TVL</th><th class="num">7d</th>
+          <th class="num">Implied value</th><th>Signal</th><th>Verdict</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No protocol matches those filters.</p>
+  </section>
+
+  <aside class="detail" id="detail" aria-label="Protocol detail"></aside>
+</main>
+
+<section class="below">
+  <div class="panel">
+    <h3>Set aside, shown apart</h3>
+    <p class="panel-note">Pre-token by the record, but not a launch a reader can farm — exchanges, bridges and wrapped products.</p>
+    <ul id="excluded" class="mini"></ul>
+  </div>
+  <div class="panel">
+    <h3>Already trading — the peer set</h3>
+    <p class="panel-note">Live-token protocols whose market-cap/TVL ratios teach the category multiples.</p>
+    <ul id="live" class="mini"></ul>
+  </div>
+  <div class="panel">
+    <h3>How to read this board</h3>
+    <p class="panel-note" id="howto"></p>
+  </div>
+</section>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
